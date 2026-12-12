@@ -17,7 +17,12 @@ kotlin {
     // Multiplatform module.
     androidLibrary {
         namespace = "io.github.youndie.shildik.sample"
-        compileSdk = 37
+        compileSdk {
+            version =
+                release(37) {
+                    minorApiLevel = 1
+                }
+        }
         minSdk = 24
     }
 
@@ -29,7 +34,11 @@ kotlin {
         browser {
             commonWebpackConfig {
                 // The redirect address registered for the browser is on this port (README).
-                devServer = (devServer ?: org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig.DevServer()).copy(port = 8081)
+                devServer =
+                    (
+                        devServer ?: org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
+                            .DevServer()
+                    ).copy(port = 8081)
             }
         }
         binaries.executable()

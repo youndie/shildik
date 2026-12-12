@@ -7,7 +7,13 @@ plugins {
 // the application itself.
 android {
     namespace = "io.github.youndie.shildik.sample.android"
-    compileSdk = 37
+    // 37.1 and not 37: Compose 1.13's Android artifacts declare it as their minimum compile SDK.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "io.github.youndie.shildik.sample"
