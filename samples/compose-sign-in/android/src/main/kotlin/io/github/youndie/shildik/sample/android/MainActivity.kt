@@ -16,7 +16,11 @@ class MainActivity : ComponentActivity() {
         factory.registerActivity(this)
         setContent {
             // 10.0.2.2 is the host machine as the emulator sees it.
-            SignInScreen(factory, "io.github.youndie.shildik.sample:/callback", defaultIssuer = "http://10.0.2.2:8080/realms/sample")
+            SignInScreen(
+                factory,
+                "io.github.youndie.shildik.sample:/callback",
+                defaultIssuer = "http://10.0.2.2:8080/realms/sample",
+            )
         }
     }
 }
