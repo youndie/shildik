@@ -44,7 +44,7 @@ public fun migrate(
         // apply.
         val lock = db.begin().getOrThrow()
         try {
-            lock.execute(Statement.create("select pg_advisory_xact_lock($LOCK_KEY)")).getOrThrow()
+            val _ = lock.execute(Statement.create("select pg_advisory_xact_lock($LOCK_KEY)")).getOrThrow()
             applyMigrations(db, path)
         } finally {
             // Commit rather than rollback: the lock has to be released either way, and this

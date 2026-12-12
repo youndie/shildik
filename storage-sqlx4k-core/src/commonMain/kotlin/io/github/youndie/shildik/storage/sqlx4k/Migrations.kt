@@ -35,7 +35,7 @@ public suspend fun applyMigrations(
     db: Driver,
     path: String,
 ) {
-    db.migrate(supplier = { read(path) }).getOrThrow()
+    val _ = db.migrate(supplier = { read(path) }).getOrThrow()
 }
 
 /**
