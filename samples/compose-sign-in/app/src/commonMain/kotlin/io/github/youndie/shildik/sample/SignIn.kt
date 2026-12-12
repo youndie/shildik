@@ -129,6 +129,10 @@ private fun Button(
 ) {
     BasicText(
         label,
-        modifier = Modifier.border(1.dp, Color.DarkGray).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier =
+            Modifier
+                .border(1.dp, Color.DarkGray)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
     )
 }

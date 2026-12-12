@@ -71,7 +71,7 @@ public class MasterKeyCipher(
     )
     public suspend fun isCurrent(cipherText: ByteArray): Boolean =
         try {
-            cipher(rawKeys.first()).decrypt(cipherText)
+            val _ = cipher(rawKeys.first()).decrypt(cipherText)
             true
         } catch (e: CancellationException) {
             throw e

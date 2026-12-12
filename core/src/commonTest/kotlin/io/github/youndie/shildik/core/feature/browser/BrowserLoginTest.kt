@@ -136,7 +136,7 @@ class BrowserLoginTest {
         runTest {
             val f = fixture()
             val issued = f.authorize(authorizeParams()).getOrThrow()
-            f.exchange(exchangeParams(issued.code)).getOrThrow()
+            val _ = f.exchange(exchangeParams(issued.code)).getOrThrow()
 
             // A second exchange of the same code is the classic sign of interception.
             assertEquals("invalid_grant", rejection(f.exchange(exchangeParams(issued.code))).error)
@@ -247,10 +247,11 @@ class BrowserLoginTest {
                         identities = setOf(ExternalIdentity("google", "google-sub-1")),
                     )
                 val users = FakeUsers(mutableListOf(imported))
-                fixture(
-                    users = users,
-                    method = FakeAuthMethod(subject = subject),
-                ).authorize(authorizeParams()).getOrThrow()
+                val _ =
+                    fixture(
+                        users = users,
+                        method = FakeAuthMethod(subject = subject),
+                    ).authorize(authorizeParams()).getOrThrow()
                 return users.users.single()
             }
 
@@ -297,7 +298,7 @@ class BrowserLoginTest {
             // Neither may be refused, and the chain has to stay alive: the second request used to
             // revoke the family together with the token just issued to the first.
             assertTrue(a != first && b != first, "both refreshes have to issue new tokens")
-            f.refresh(refreshParams(b)).getOrThrow()
+            val _ = f.refresh(refreshParams(b)).getOrThrow()
         }
 
     @Test
@@ -340,7 +341,7 @@ class BrowserLoginTest {
                         ),
                 )
 
-            f.authorize(authorizeParams(methodId = "magic")).getOrThrow()
+            val _ = f.authorize(authorizeParams(methodId = "magic")).getOrThrow()
 
             val created = users.users.single()
             assertTrue(created.id != "owner@example.com", "the email became the identifier: ${created.id}")
@@ -462,7 +463,7 @@ class BrowserLoginTest {
                         ),
                 )
 
-            f.authorize(authorizeParams(methodId = "magic")).getOrThrow()
+            val _ = f.authorize(authorizeParams(methodId = "magic")).getOrThrow()
 
             assertEquals(2, users.users.size, "without a proven email there must be no linking")
         }
