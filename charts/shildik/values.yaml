@@ -72,7 +72,7 @@ resources:
 # monitoring, and the data lives in whatever the storage class hands out.
 postgres:
   enabled: false
-  image: postgres:18-alpine
+  image: postgres:19-alpine
   database: shildik
   storage: 2Gi
   storageClass: ""
